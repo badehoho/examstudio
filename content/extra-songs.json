@@ -1,0 +1,80 @@
+[
+  {
+    "id": "extra-songs-artist-count", "title": "Artist directory size", "kind": "sql", "dataset": "songs", "concept": "count",
+    "prompt": "Return the number of artist records in the directory, regardless of how many songs each artist has.",
+    "reference_sql": "SELECT COUNT(*) FROM artists",
+    "source": "Original practice item; supplied Songs database, artists table.",
+    "data_source": "2. SQL part 1/Assignments/cs50 assignment/songs/songs.db",
+    "hint": "Which table represents an artist rather than a recording?",
+    "explanation": "Count rows of artists. Counting songs, or joining to songs before counting, answers a different question.",
+    "ordered": false, "expected_rows": 1, "expected_columns": 1,
+    "verification": "Checked against an independent Python calculation on raw local rows; not a supplied answer key."
+  },
+  {
+    "id": "extra-songs-key-variety", "title": "Musical key variety", "kind": "sql", "dataset": "songs", "concept": "distinct",
+    "prompt": "Return the number of different non-NULL musical key codes recorded in songs.key. A code of zero counts as a value.",
+    "reference_sql": "SELECT COUNT(DISTINCT key) FROM songs",
+    "source": "Original practice item; supplied Songs database, songs table.",
+    "data_source": "2. SQL part 1/Assignments/cs50 assignment/songs/songs.db",
+    "hint": "Repeated key codes add only once. Is zero the same as a missing value?",
+    "explanation": "COUNT(DISTINCT key) collapses repeats and excludes NULL, but includes the numeric code 0.",
+    "paired_with": ["extra-chinook-country-variety", "chinook-17"],
+    "ordered": false, "expected_rows": 1, "expected_columns": 1,
+    "verification": "Checked against an independent Python calculation on raw local rows; not a supplied answer key."
+  },
+  {
+    "id": "extra-songs-energy-or-dance", "title": "Energy or danceability", "kind": "sql", "dataset": "songs", "concept": "filters",
+    "prompt": "Count songs with energy above 0.8 or danceability above 0.8. A song meeting both conditions counts once; a value of exactly 0.8 does not qualify on its own.",
+    "reference_sql": "SELECT COUNT(*) FROM songs WHERE energy > 0.8 OR danceability > 0.8",
+    "source": "Original practice item; supplied Songs database, songs table.",
+    "data_source": "2. SQL part 1/Assignments/cs50 assignment/songs/songs.db",
+    "hint": "Does a song with high energy but low danceability qualify? Should two qualifying scores create two rows?",
+    "explanation": "OR keeps a row when either condition holds. Count the resulting rows once instead of adding two separate counts.",
+    "ordered": false, "expected_rows": 1, "expected_columns": 1,
+    "verification": "Checked against an independent Python calculation on raw local rows; not a supplied answer key."
+  },
+  {
+    "id": "extra-songs-slowest-five", "title": "Five slowest songs by tempo", "kind": "sql", "dataset": "songs", "concept": "fields",
+    "prompt": "Return the names and tempos, in that column order, of the five songs with the lowest tempos. Sort from slowest to fastest; if tempos tie, sort by name ascending.",
+    "reference_sql": "SELECT name, tempo FROM songs ORDER BY tempo ASC, name ASC LIMIT 5",
+    "source": "Original practice item; supplied Songs database, songs table.",
+    "data_source": "2. SQL part 1/Assignments/cs50 assignment/songs/songs.db",
+    "hint": "Which measurement defines slowest, and should the limit happen before or after the rows are ordered?",
+    "explanation": "Order by tempo rather than duration. Use the name as the secondary sort key, then take five rows.",
+    "ordered": true, "expected_rows": 5, "expected_columns": 2,
+    "verification": "Checked against an independent Python calculation on raw local rows; not a supplied answer key."
+  },
+  {
+    "id": "extra-songs-mean-valence", "title": "Mean valence score", "kind": "sql", "dataset": "songs", "concept": "aggregates",
+    "prompt": "Return one unrounded value: the arithmetic mean of the recorded valence scores across all songs.",
+    "reference_sql": "SELECT AVG(valence) FROM songs",
+    "source": "Original practice item; supplied Songs database, songs table.",
+    "data_source": "2. SQL part 1/Assignments/cs50 assignment/songs/songs.db",
+    "hint": "How can you collapse all recorded valence scores into one value without weighting songs by duration?",
+    "explanation": "AVG uses each non-NULL score once. It does not convert missing scores to zero.",
+    "ordered": false, "expected_rows": 1, "expected_columns": 1,
+    "verification": "Checked against an independent Python calculation on raw local rows; not a supplied answer key."
+  },
+  {
+    "id": "extra-songs-shortest-title-length", "title": "Shortest song title in characters", "kind": "sql", "dataset": "songs", "concept": "textlength",
+    "prompt": "How many characters are in the shortest song name? Include spaces and punctuation and return just the length.",
+    "reference_sql": "SELECT MIN(LENGTH(name)) FROM songs",
+    "source": "Original practice item; supplied Songs database, songs table.",
+    "data_source": "2. SQL part 1/Assignments/cs50 assignment/songs/songs.db",
+    "hint": "Shortest here refers to the name. What should you measure before taking the minimum?",
+    "explanation": "Apply LENGTH to the name, not duration_ms, and take the minimum of those lengths.",
+    "ordered": false, "expected_rows": 1, "expected_columns": 1,
+    "verification": "Checked against an independent Python calculation on raw local rows; not a supplied answer key."
+  },
+  {
+    "id": "extra-songs-ariana-titles", "title": "Ariana Grande song titles", "kind": "sql", "dataset": "songs", "concept": "joins",
+    "prompt": "Return just the song names credited to Ariana Grande in the supplied artist table. Look up the artist by name; do not assume a numeric ID.",
+    "reference_sql": "SELECT s.name FROM songs AS s JOIN artists AS a ON s.artist_id = a.id WHERE a.name = 'Ariana Grande'",
+    "source": "Original practice item; supplied Songs database, songs and artists tables.",
+    "data_source": "2. SQL part 1/Assignments/cs50 assignment/songs/songs.db",
+    "hint": "Which name column do you filter on, and which name column do you return?",
+    "explanation": "Match the song’s artist_id to artists.id, filter the artist name, and return the name from songs.",
+    "ordered": false, "expected_rows": 2, "expected_columns": 1,
+    "verification": "Checked against an independent Python calculation on raw local rows; not a supplied answer key."
+  }
+]

@@ -16,6 +16,22 @@ def load_questions():
 def catalog():
     return [{k:v for k,v in q.items() if k not in {'answer','reference_sql','explanation','expected_rows','expected_columns'}} for q in load_questions().values()]
 
+def collect_sql_rows(cursor, max_bytes=512_000):
+    rows = []
+    size = 2  # JSON array brackets
+    for raw_row in cursor:
+        if len(rows) >= 500:
+            raise ValueError('Result exceeds 500 rows; aggregate or narrow your query.')
+        row = list(raw_row)
+        if any(isinstance(v, bytes) or (isinstance(v, float) and not math.isfinite(v)) for v in row):
+            raise ValueError('Only text, finite numbers and NULL results are supported; no BLOBs or infinity.')
+        size += len(json.dumps(row, ensure_ascii=False, allow_nan=False).encode('utf-8')) + (2 if rows else 0)
+        if size > max_bytes:
+            raise ValueError('Result exceeds the byte limit; return fewer or shorter values.')
+        rows.append(row)
+    return rows
+
+
 def execute(dataset,query):
     if dataset not in {'chinook','songs'}: raise ValueError('Unknown dataset.')
     if not isinstance(query,str) or not query.strip(): raise ValueError('Enter a SQL query first.')
@@ -40,11 +56,7 @@ def execute(dataset,query):
         conn.set_progress_handler(progress,1000)
         cur=conn.execute(query)
         if cur.description is None: raise ValueError('Only a single read-only SELECT query is allowed.')
-        rows=cur.fetchmany(501)
-        if len(rows)>500: raise ValueError('Result exceeds 500 rows; aggregate or narrow your query.')
-        if any(isinstance(v,bytes) or (isinstance(v,float) and not math.isfinite(v)) for row in rows for v in row):
-            raise ValueError('Only text, finite numbers and NULL results are supported; no BLOBs or infinity.')
-        return [d[0] for d in cur.description], [list(r) for r in rows]
+        return [d[0] for d in cur.description], collect_sql_rows(cur)
 
 def same_value(a,b):
     if isinstance(a,(int,float)) and isinstance(b,(int,float)):

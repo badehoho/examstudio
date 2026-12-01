@@ -4,7 +4,7 @@ ExamStudio is a SQL and Excel practice site for Data Analytics in Accounting. It
 
 ## Run locally
 
-Keep the `content/` and `data/` folders next to `app.py`. Use Python 3 with SQLite support; no third-party runtime packages are needed. With the required folders present, run `python app.py` from a terminal. Open `http://127.0.0.1:8765/` and keep the terminal open. Press Ctrl+C to stop. If the port is in use, run `python app.py --port 8766` and use that port in the browser.
+Keep the `content/` and `data/` folders next to `app.py`. Use Python 3 with SQLite support; no third-party runtime packages are needed. Run `python app.py` from a terminal. Open `http://127.0.0.1:8765/` and keep the terminal open. Press Ctrl+C to stop. If the port is in use, run `python app.py --port 8766` and use that port in the browser.
 
 ## Knowledge Base
 
@@ -20,4 +20,10 @@ The practice site has 46 questions (39 SQL and 7 Excel). Its mock exam is a prac
 
 The Excel checker verifies the numerical result, not the method. The SQL checker compares query results. Neither is evidence that a student understands the underlying method.
 
-This source-only copy does not include the exercise bank (`content/`) or course datasets (`data/`). Both are needed to use the full trainer. The bundled Python server is local-only.
+## Deploy on Render
+
+Create a **Web Service** with the Python runtime and the repository root as the working directory. Use `pip install -r requirements.txt` as the build command, `python hosted.py` as the start command, and `/healthz` as the optional HTTP health check. Keep the default `onrender.com` hostname; `hosted.py` reads `PORT` and `RENDER_EXTERNAL_HOSTNAME` automatically. No API key, account data, or model service is required. `app.py` remains the local-only launcher.
+
+## Local verification
+
+Run `python -B -m unittest discover -s tests -v`. This exercises the hosted application with the bundled question bank and practice datasets.

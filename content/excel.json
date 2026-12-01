@@ -1,0 +1,248 @@
+[
+  {
+    "id": "excel-pwc-q01",
+    "title": "PWC Q1: Record count",
+    "prompt": "How many records does the table have?",
+    "kind": "number",
+    "answer": 33502,
+    "tolerance": 0,
+    "source": "materials/1. Excel Part 1/PWC Excel Assignment/Assignment_01_Excel-SQL.xlsx | 'Excel Questions'!B3 (Q1); data: materials/1. Excel Part 1/PWC Excel Assignment/NYC_Film_Permits.xlsx | 'NYC_Film_Permits'!A2:A33503; supplied answer: materials/1. Excel Part 1/PWC Excel Assignment/solutions.xlsx | 'Excel Questions'!C3",
+    "explanation": "Count the data rows, not the header. =COUNTA(NYC_Film_Permits!A2:A33503). EventID is populated in every one of the 33,502 data rows. Independently recomputed from raw workbook cells and matched supplied solutions.xlsx C3 = 33502.",
+    "data_preview": [
+      {
+        "EventID": 300134,
+        "EventType": "Shooting Permit",
+        "StartDateTime (Excel serial days)": 42569.25,
+        "EndDateTime (Excel serial days)": 42569.5,
+        "SubCategoryName": "Morning Show",
+        "ZipCode": 10023,
+        "source_row": 2
+      },
+      {
+        "EventID": 299797,
+        "EventType": "Shooting Permit",
+        "StartDateTime (Excel serial days)": 42569.291666666664,
+        "EndDateTime (Excel serial days)": 42569.791666666664,
+        "SubCategoryName": "Cable-episodic",
+        "ZipCode": 11101,
+        "source_row": 3
+      },
+      {
+        "EventID": 300630,
+        "EventType": "Shooting Permit",
+        "StartDateTime (Excel serial days)": 42569.5,
+        "EndDateTime (Excel serial days)": 42569.875,
+        "SubCategoryName": "Commercial",
+        "ZipCode": 11692,
+        "source_row": 4
+      }
+    ],
+    "download": "nyc-film-permits.xlsx",
+    "verification": "Independently recomputed from raw workbook cells and matched to supplied solutions.xlsx; not a workbook/formula execution test."
+  },
+  {
+    "id": "excel-pwc-q03",
+    "title": "PWC Q3: Missing ZIP codes",
+    "prompt": "How many records have a missing value for zip code? Treat the text marker N/A as missing.",
+    "kind": "number",
+    "answer": 11,
+    "tolerance": 0,
+    "source": "materials/1. Excel Part 1/PWC Excel Assignment/Assignment_01_Excel-SQL.xlsx | 'Excel Questions'!B5 (Q3); data: materials/1. Excel Part 1/PWC Excel Assignment/NYC_Film_Permits.xlsx | 'NYC_Film_Permits'!N2:N33503; supplied answer: materials/1. Excel Part 1/PWC Excel Assignment/solutions.xlsx | 'Excel Questions'!C5",
+    "explanation": "The missing ZIP code marker is the text N/A, not a genuinely blank cell or an Excel #N/A error. =COUNTIF(NYC_Film_Permits!N2:N33503,\"N/A\")+COUNTBLANK(NYC_Film_Permits!N2:N33503). There are 11 N/A markers and zero blank ZIP cells. Independently recomputed from raw workbook cells and matched supplied solutions.xlsx C5 = 11.",
+    "data_preview": [
+      {
+        "EventID": 372040,
+        "EventType": "Shooting Permit",
+        "StartDateTime (Excel serial days)": 42975.333333333336,
+        "EndDateTime (Excel serial days)": 42975.875,
+        "SubCategoryName": "Commercial",
+        "ZipCode": "N/A",
+        "source_row": 5897
+      },
+      {
+        "EventID": 372042,
+        "EventType": "Shooting Permit",
+        "StartDateTime (Excel serial days)": 42976.333333333336,
+        "EndDateTime (Excel serial days)": 42976.875,
+        "SubCategoryName": "Commercial",
+        "ZipCode": "N/A",
+        "source_row": 5917
+      },
+      {
+        "EventID": 372043,
+        "EventType": "Shooting Permit",
+        "StartDateTime (Excel serial days)": 42977.333333333336,
+        "EndDateTime (Excel serial days)": 42977.875,
+        "SubCategoryName": "Commercial",
+        "ZipCode": "N/A",
+        "source_row": 5954
+      }
+    ],
+    "download": "nyc-film-permits.xlsx",
+    "verification": "Independently recomputed from raw workbook cells and matched to supplied solutions.xlsx; not a workbook/formula execution test."
+  },
+  {
+    "id": "excel-pwc-q08",
+    "title": "PWC Q8: Distinct event types",
+    "prompt": "How many different event types are there?",
+    "kind": "number",
+    "answer": 4,
+    "tolerance": 0,
+    "source": "materials/1. Excel Part 1/PWC Excel Assignment/Assignment_01_Excel-SQL.xlsx | 'Excel Questions'!B10 (Q8); data: materials/1. Excel Part 1/PWC Excel Assignment/NYC_Film_Permits.xlsx | 'NYC_Film_Permits'!B2:B33503; supplied answer: materials/1. Excel Part 1/PWC Excel Assignment/solutions.xlsx | 'Excel Questions'!C10",
+    "explanation": "Count distinct nonblank values: =COUNTA(UNIQUE(NYC_Film_Permits!B2:B33503)) in dynamic-array Excel; alternatively create a PivotTable with EventType in Rows and count the four labels, excluding Grand Total. Independently recomputed from raw workbook cells and matched supplied solutions.xlsx C10 = 4.",
+    "data_preview": [
+      {
+        "EventID": 300134,
+        "EventType": "Shooting Permit",
+        "StartDateTime (Excel serial days)": 42569.25,
+        "EndDateTime (Excel serial days)": 42569.5,
+        "SubCategoryName": "Morning Show",
+        "ZipCode": 10023,
+        "source_row": 2
+      },
+      {
+        "EventID": 299797,
+        "EventType": "Shooting Permit",
+        "StartDateTime (Excel serial days)": 42569.291666666664,
+        "EndDateTime (Excel serial days)": 42569.791666666664,
+        "SubCategoryName": "Cable-episodic",
+        "ZipCode": 11101,
+        "source_row": 3
+      },
+      {
+        "EventID": 300630,
+        "EventType": "Shooting Permit",
+        "StartDateTime (Excel serial days)": 42569.5,
+        "EndDateTime (Excel serial days)": 42569.875,
+        "SubCategoryName": "Commercial",
+        "ZipCode": 11692,
+        "source_row": 4
+      }
+    ],
+    "download": "nyc-film-permits.xlsx",
+    "verification": "Independently recomputed from raw workbook cells and matched to supplied solutions.xlsx; not a workbook/formula execution test."
+  },
+  {
+    "id": "excel-pwc-q11",
+    "title": "PWC Q11: Student-film shooting permits",
+    "prompt": "How many shooting permits have been granted for student films? As instructed in source Q9, consider Shooting Permit records only.",
+    "kind": "number",
+    "answer": 193,
+    "tolerance": 0,
+    "source": "materials/1. Excel Part 1/PWC Excel Assignment/Assignment_01_Excel-SQL.xlsx | 'Excel Questions'!B13 (Q11); data: materials/1. Excel Part 1/PWC Excel Assignment/NYC_Film_Permits.xlsx | 'NYC_Film_Permits'!B2:B33503; L2:L33503; supplied answer: materials/1. Excel Part 1/PWC Excel Assignment/solutions.xlsx | 'Excel Questions'!C13",
+    "explanation": "Q9 restricts all subsequent questions to Shooting Permit. =COUNTIFS(NYC_Film_Permits!B2:B33503,\"Shooting Permit\",NYC_Film_Permits!L2:L33503,\"Student Film\"). Use SubCategoryName, not Category. Independently recomputed from raw workbook cells and matched supplied solutions.xlsx C13 = 193.",
+    "data_preview": [
+      {
+        "EventID": 299910,
+        "EventType": "Shooting Permit",
+        "StartDateTime (Excel serial days)": 42569.375,
+        "EndDateTime (Excel serial days)": 42569.875,
+        "SubCategoryName": "Student Film",
+        "ZipCode": 10009,
+        "source_row": 17
+      },
+      {
+        "EventID": 299690,
+        "EventType": "Shooting Permit",
+        "StartDateTime (Excel serial days)": 42570.875,
+        "EndDateTime (Excel serial days)": 42571.166666666664,
+        "SubCategoryName": "Student Film",
+        "ZipCode": 11217,
+        "source_row": 51
+      },
+      {
+        "EventID": 313688,
+        "EventType": "Shooting Permit",
+        "StartDateTime (Excel serial days)": 42659.333333333336,
+        "EndDateTime (Excel serial days)": 42659.833333333336,
+        "SubCategoryName": "Student Film",
+        "ZipCode": 11215,
+        "source_row": 1513
+      }
+    ],
+    "download": "nyc-film-permits.xlsx",
+    "verification": "Independently recomputed from raw workbook cells and matched to supplied solutions.xlsx; not a workbook/formula execution test."
+  },
+  {
+    "id": "excel-pwc-q16",
+    "title": "PWC Q16: Mean shooting-permit duration",
+    "prompt": "What is the average duration of a shooting permit? Provide your answer in hours, rounded to the nearest half hour. As instructed in source Q9, consider Shooting Permit records only.",
+    "kind": "number",
+    "answer": 17.0,
+    "tolerance": 0,
+    "source": "materials/1. Excel Part 1/PWC Excel Assignment/Assignment_01_Excel-SQL.xlsx | 'Excel Questions'!B18 (Q16); data: materials/1. Excel Part 1/PWC Excel Assignment/NYC_Film_Permits.xlsx | 'NYC_Film_Permits'!B2:D33503; supplied answer: materials/1. Excel Part 1/PWC Excel Assignment/solutions.xlsx | 'Excel Questions'!C18",
+    "explanation": "In helper column O enter =(D2-C2)*24 and fill down to O33503. =MROUND(AVERAGEIF(B2:B33503,\"Shooting Permit\",O2:O33503),0.5). Excel date/time values are days, hence multiply by 24. Average individual permit durations without grouping by EventID. Independently computed unrounded mean: 16.98165911204446 hours across 28680 permits. Independently recomputed from raw workbook cells and matched supplied solutions.xlsx C18 = 17.",
+    "data_preview": [
+      {
+        "EventID": 300134,
+        "EventType": "Shooting Permit",
+        "StartDateTime (Excel serial days)": 42569.25,
+        "EndDateTime (Excel serial days)": 42569.5,
+        "SubCategoryName": "Morning Show",
+        "ZipCode": 10023,
+        "source_row": 2
+      },
+      {
+        "EventID": 299797,
+        "EventType": "Shooting Permit",
+        "StartDateTime (Excel serial days)": 42569.291666666664,
+        "EndDateTime (Excel serial days)": 42569.791666666664,
+        "SubCategoryName": "Cable-episodic",
+        "ZipCode": 11101,
+        "source_row": 3
+      },
+      {
+        "EventID": 300630,
+        "EventType": "Shooting Permit",
+        "StartDateTime (Excel serial days)": 42569.5,
+        "EndDateTime (Excel serial days)": 42569.875,
+        "SubCategoryName": "Commercial",
+        "ZipCode": 11692,
+        "source_row": 4
+      }
+    ],
+    "download": "nyc-film-permits.xlsx",
+    "verification": "Independently recomputed from raw workbook cells and matched to supplied solutions.xlsx; not a workbook/formula execution test."
+  },
+  {
+    "id": "excel-pwc-q17",
+    "title": "PWC Q17: Shortest shoot",
+    "prompt": "What was the duration of the shortest shoot in minutes? As instructed in source Q9, consider Shooting Permit records only. Enter the answer in minutes.",
+    "kind": "number",
+    "answer": 1,
+    "tolerance": 1e-06,
+    "source": "materials/1. Excel Part 1/PWC Excel Assignment/Assignment_01_Excel-SQL.xlsx | 'Excel Questions'!B19 (Q17); data: materials/1. Excel Part 1/PWC Excel Assignment/NYC_Film_Permits.xlsx | 'NYC_Film_Permits'!B2:D33503; supplied answer: materials/1. Excel Part 1/PWC Excel Assignment/solutions.xlsx | 'Excel Questions'!C19",
+    "explanation": "In helper column O enter =(D2-C2)*1440 and fill down. =MINIFS(O2:O33503,B2:B33503,\"Shooting Permit\"). Compare all Shooting Permit rows, not all event types. Raw binary-date arithmetic gives 0.99999999278225 minutes; the intended whole-minute result is 1. Independently recomputed from raw workbook cells and matched supplied solutions.xlsx C19 = 1.",
+    "data_preview": [
+      {
+        "EventID": 300134,
+        "EventType": "Shooting Permit",
+        "StartDateTime (Excel serial days)": 42569.25,
+        "EndDateTime (Excel serial days)": 42569.5,
+        "SubCategoryName": "Morning Show",
+        "ZipCode": 10023,
+        "source_row": 2
+      },
+      {
+        "EventID": 299797,
+        "EventType": "Shooting Permit",
+        "StartDateTime (Excel serial days)": 42569.291666666664,
+        "EndDateTime (Excel serial days)": 42569.791666666664,
+        "SubCategoryName": "Cable-episodic",
+        "ZipCode": 11101,
+        "source_row": 3
+      },
+      {
+        "EventID": 300630,
+        "EventType": "Shooting Permit",
+        "StartDateTime (Excel serial days)": 42569.5,
+        "EndDateTime (Excel serial days)": 42569.875,
+        "SubCategoryName": "Commercial",
+        "ZipCode": 11692,
+        "source_row": 4
+      }
+    ],
+    "download": "nyc-film-permits.xlsx",
+    "verification": "Independently recomputed from raw workbook cells and matched to supplied solutions.xlsx; not a workbook/formula execution test."
+  }
+]

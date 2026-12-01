@@ -1,0 +1,148 @@
+[
+  {
+    "id": "extra-chinook-playlist-count", "title": "Playlist inventory", "kind": "sql", "dataset": "chinook", "concept": "count",
+    "prompt": "How many playlist records are in the catalog? Return one number. Count a playlist once regardless of how many tracks it contains.",
+    "reference_sql": "SELECT COUNT(*) FROM Playlist",
+    "source": "Original practice item; supplied Chinook database, Playlist table.",
+    "data_source": "2. SQL part 1/Assignments/pwc assignment/Chinook_Sqlite.sqlite",
+    "hint": "Which table has one row per playlist rather than one row per track on a playlist?",
+    "explanation": "Count rows directly in Playlist. Counting PlaylistTrack would count memberships instead.",
+    "ordered": false, "expected_rows": 1, "expected_columns": 1,
+    "verification": "Checked against an independent Python calculation on raw local rows; not a supplied answer key."
+  },
+  {
+    "id": "extra-chinook-country-variety", "title": "Billing country variety", "kind": "sql", "dataset": "chinook", "concept": "distinct",
+    "prompt": "How many different billing countries appear on invoices? Exclude SQL NULL and return a single count.",
+    "reference_sql": "SELECT COUNT(DISTINCT BillingCountry) FROM Invoice",
+    "source": "Original practice item; supplied Chinook database, Invoice table.",
+    "data_source": "2. SQL part 1/Assignments/pwc assignment/Chinook_Sqlite.sqlite",
+    "hint": "If fifty invoices use the same billing country, how much should they add to this result?",
+    "explanation": "Use the country recorded on the invoice, not the customer record. COUNT(DISTINCT ...) counts each non-NULL country once.",
+    "paired_with": ["chinook-17", "extra-songs-key-variety", "excel-pwc-q08"],
+    "ordered": false, "expected_rows": 1, "expected_columns": 1,
+    "verification": "Checked against an independent Python calculation on raw local rows; not a supplied answer key."
+  },
+  {
+    "id": "extra-chinook-invoice-band", "title": "Midrange invoice totals", "kind": "sql", "dataset": "chinook", "concept": "filters",
+    "prompt": "How many invoices have a total from $5.94 through $8.91, including both endpoints? Return one count.",
+    "reference_sql": "SELECT COUNT(*) FROM Invoice WHERE Total >= 5.94 AND Total <= 8.91",
+    "source": "Original practice item; supplied Chinook database, Invoice table.",
+    "data_source": "2. SQL part 1/Assignments/pwc assignment/Chinook_Sqlite.sqlite",
+    "hint": "Does the invoice need to satisfy both bounds? What happens when a total equals an endpoint?",
+    "explanation": "Keep totals that are at least 5.94 and at most 8.91. Strict inequalities would exclude invoices at either endpoint.",
+    "ordered": false, "expected_rows": 1, "expected_columns": 1,
+    "verification": "Checked against an independent Python calculation on raw local rows; not a supplied answer key."
+  },
+  {
+    "id": "extra-chinook-company-missing", "title": "Customers without a company", "kind": "sql", "dataset": "chinook", "concept": "missing",
+    "prompt": "How many customer records have no company listed? Treat SQL NULL, the empty string, and values containing only spaces as missing. Return one count.",
+    "reference_sql": "SELECT COUNT(*) FROM Customer WHERE Company IS NULL OR TRIM(Company) = ''",
+    "source": "Original practice item; supplied Chinook database, Customer table.",
+    "data_source": "2. SQL part 1/Assignments/pwc assignment/Chinook_Sqlite.sqlite",
+    "hint": "Which rows are the complement of customers who listed a company? If you count the Company column itself, what happens to NULLs?",
+    "explanation": "Keep NULL or space-trimmed empty values, then count rows. COUNT(Company) would omit the NULL rows you want.",
+    "paired_with": ["chinook-09", "extra-chinook-fax-status"],
+    "ordered": false, "expected_rows": 1, "expected_columns": 1,
+    "verification": "Checked against an independent Python calculation on raw local rows; not a supplied answer key."
+  },
+  {
+    "id": "extra-chinook-fax-status", "title": "Fax field completeness", "kind": "sql", "dataset": "chinook", "concept": "missing",
+    "prompt": "Return one row with two counts in this order: customers without a fax number, then customers with one. Treat SQL NULL, the empty string, and values containing only spaces as missing.",
+    "reference_sql": "SELECT COUNT(CASE WHEN Fax IS NULL OR TRIM(Fax) = '' THEN 1 END) AS MissingFax, COUNT(CASE WHEN Fax IS NOT NULL AND TRIM(Fax) <> '' THEN 1 END) AS RecordedFax FROM Customer",
+    "source": "Original practice item; supplied Chinook database, Customer table.",
+    "data_source": "2. SQL part 1/Assignments/pwc assignment/Chinook_Sqlite.sqlite",
+    "hint": "Can you classify each customer into exactly one of the two groups before counting?",
+    "explanation": "Each CASE contributes a 1 for its own group and otherwise produces NULL, which COUNT ignores. Together the counts cover every customer.",
+    "paired_with": ["extra-chinook-company-missing", "chinook-09"],
+    "ordered": false, "expected_rows": 1, "expected_columns": 2,
+    "verification": "Checked against an independent Python calculation on raw local rows; not a supplied answer key."
+  },
+  {
+    "id": "extra-chinook-artist-prefix", "title": "Artist names starting with ‘The’", "kind": "sql", "dataset": "chinook", "concept": "patterns",
+    "prompt": "Return only the artist names that begin with the word The followed by a space. Ignore letter case.",
+    "reference_sql": "SELECT Name FROM Artist WHERE LOWER(Name) LIKE 'the %'",
+    "source": "Original practice item; supplied Chinook database, Artist table.",
+    "data_source": "2. SQL part 1/Assignments/pwc assignment/Chinook_Sqlite.sqlite",
+    "hint": "Where should the wildcard go if the text must occur at the beginning and be followed by a space?",
+    "explanation": "The wildcard permits any ending after the fixed prefix. The space keeps names starting with a longer word such as Theory out of the result.",
+    "ordered": false, "expected_rows": 14, "expected_columns": 1,
+    "verification": "Checked against an independent Python calculation on raw local rows; not a supplied answer key."
+  },
+  {
+    "id": "extra-chinook-blues-suffix", "title": "Track titles ending in ‘Blues’", "kind": "sql", "dataset": "chinook", "concept": "patterns",
+    "prompt": "Find tracks whose titles end with a space followed by the word Blues, ignoring letter case. Return TrackId, then the track name.",
+    "reference_sql": "SELECT TrackId, Name FROM Track WHERE LOWER(Name) LIKE '% blues'",
+    "source": "Original practice item; supplied Chinook database, Track table.",
+    "data_source": "2. SQL part 1/Assignments/pwc assignment/Chinook_Sqlite.sqlite",
+    "hint": "How would your pattern differ from one that matches Blues anywhere in a title?",
+    "explanation": "Put the wildcard before the fixed ending. Adding a trailing wildcard would also match titles with characters after Blues.",
+    "ordered": false, "expected_rows": 13, "expected_columns": 2,
+    "verification": "Checked against an independent Python calculation on raw local rows; not a supplied answer key."
+  },
+  {
+    "id": "extra-chinook-media-fields", "title": "Media types in reverse ID order", "kind": "sql", "dataset": "chinook", "concept": "fields",
+    "prompt": "Show every media type with its name first and its ID second. Order by ID from largest to smallest.",
+    "reference_sql": "SELECT Name, MediaTypeId FROM MediaType ORDER BY MediaTypeId DESC",
+    "source": "Original practice item; supplied Chinook database, MediaType table.",
+    "data_source": "2. SQL part 1/Assignments/pwc assignment/Chinook_Sqlite.sqlite",
+    "hint": "Does the first output column also have to be the sort key?",
+    "explanation": "The SELECT list determines column order; ORDER BY determines row order. Sort by the ID even though Name comes first.",
+    "ordered": true, "expected_rows": 5, "expected_columns": 2,
+    "verification": "Checked against an independent Python calculation on raw local rows; not a supplied answer key."
+  },
+  {
+    "id": "extra-chinook-mean-invoice", "title": "Mean invoice total", "kind": "sql", "dataset": "chinook", "concept": "aggregates",
+    "prompt": "What is the average total per invoice? Return a single value in dollars without rounding.",
+    "reference_sql": "SELECT AVG(Total) FROM Invoice",
+    "source": "Original practice item; supplied Chinook database, Invoice table.",
+    "data_source": "2. SQL part 1/Assignments/pwc assignment/Chinook_Sqlite.sqlite",
+    "hint": "Should each invoice or each invoice line contribute one observation?",
+    "explanation": "Take the mean of Invoice.Total so each invoice contributes once. Joining to invoice lines can give invoices with more lines extra weight.",
+    "ordered": false, "expected_rows": 1, "expected_columns": 1,
+    "verification": "Checked against an independent Python calculation on raw local rows; not a supplied answer key."
+  },
+  {
+    "id": "extra-chinook-album-title-length", "title": "Longest album title in characters", "kind": "sql", "dataset": "chinook", "concept": "textlength",
+    "prompt": "Return the number of characters in the longest album title. Count spaces and punctuation; return the length, not the title.",
+    "reference_sql": "SELECT MAX(LENGTH(Title)) FROM Album",
+    "source": "Original practice item; supplied Chinook database, Album table.",
+    "data_source": "2. SQL part 1/Assignments/pwc assignment/Chinook_Sqlite.sqlite",
+    "hint": "Are you comparing the titles alphabetically or comparing their lengths?",
+    "explanation": "Measure each title with LENGTH first. MAX then selects the largest character count, including spaces and punctuation.",
+    "ordered": false, "expected_rows": 1, "expected_columns": 1,
+    "verification": "Checked against an independent Python calculation on raw local rows; not a supplied answer key."
+  },
+  {
+    "id": "extra-chinook-friday-hires", "title": "Friday hire dates", "kind": "sql", "dataset": "chinook", "concept": "weekdays",
+    "prompt": "Count employees whose hire date fell on a Friday, across all years. Return one count.",
+    "reference_sql": "SELECT COUNT(*) FROM Employee WHERE strftime('%w', HireDate) = '5'",
+    "source": "Original practice item; supplied Chinook database, Employee table.",
+    "data_source": "2. SQL part 1/Assignments/pwc assignment/Chinook_Sqlite.sqlite",
+    "hint": "Which employee date marks the start of employment? In SQLite weekday numbering, what follows Thursday?",
+    "explanation": "Extract the weekday from HireDate, not BirthDate. With Sunday numbered 0, Friday is 5.",
+    "ordered": false, "expected_rows": 1, "expected_columns": 1,
+    "verification": "Checked against an independent Python calculation on raw local rows; not a supplied answer key."
+  },
+  {
+    "id": "extra-chinook-monday-births", "title": "Monday birthdays", "kind": "sql", "dataset": "chinook", "concept": "weekdays",
+    "prompt": "How many employees were born on a Monday? Use their date of birth and return one count.",
+    "reference_sql": "SELECT COUNT(*) FROM Employee WHERE strftime('%w', BirthDate) = '1'",
+    "source": "Original practice item; supplied Chinook database, Employee table.",
+    "data_source": "2. SQL part 1/Assignments/pwc assignment/Chinook_Sqlite.sqlite",
+    "hint": "Is Monday represented by 0 or does SQLite reserve 0 for Sunday?",
+    "explanation": "Extract the weekday from BirthDate. Monday is 1 in SQLite’s Sunday-first numbering.",
+    "ordered": false, "expected_rows": 1, "expected_columns": 1,
+    "verification": "Checked against an independent Python calculation on raw local rows; not a supplied answer key."
+  },
+  {
+    "id": "extra-chinook-jazz-tracks", "title": "Jazz track inventory", "kind": "sql", "dataset": "chinook", "concept": "joins",
+    "prompt": "Count tracks whose genre is named Jazz. Use the name in the genre table rather than assuming a numeric genre ID.",
+    "reference_sql": "SELECT COUNT(*) FROM Track AS t JOIN Genre AS g ON t.GenreId = g.GenreId WHERE g.Name = 'Jazz'",
+    "source": "Original practice item; supplied Chinook database, Track and Genre tables.",
+    "data_source": "2. SQL part 1/Assignments/pwc assignment/Chinook_Sqlite.sqlite",
+    "hint": "Where is Jazz stored, and which field connects the genre record to the tracks?",
+    "explanation": "Join on GenreId, then select the Jazz genre by its name. Count matching tracks rather than genre records.",
+    "ordered": false, "expected_rows": 1, "expected_columns": 1,
+    "verification": "Checked against an independent Python calculation on raw local rows; not a supplied answer key."
+  }
+]

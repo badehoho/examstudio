@@ -1,0 +1,16 @@
+[
+  {
+    "id": "extra-excel-borough-variety",
+    "kind": "number",
+    "concept": "distinct",
+    "title": "Film permits: Distinct boroughs",
+    "prompt": "How many distinct borough names appear in the Borough column of the NYC film-permit workbook? Count each borough once; leave out blank cells and the literal N/A marker.",
+    "hint": "If the same borough appears on many permits, how many distinct names should it add? Look at the Borough column rather than EventType.",
+    "answer": 5,
+    "tolerance": 0,
+    "download": "nyc-film-permits.xlsx",
+    "source": "PWC NYC Film Permits workbook, NYC_Film_Permits!H2:H33503. Original extension of the distinct-count skill in PWC Q8.",
+    "explanation": "List the distinct values in the Borough column, discard empty cells and N/A, and count the names. The remaining values are Bronx, Brooklyn, Manhattan, Queens and Staten Island.",
+    "verification": "Independently counted distinct raw workbook values using openpyxl; no supplied answer key for this extension."
+  }
+]
